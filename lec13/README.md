@@ -150,6 +150,7 @@ fseek(fp, -20L, SEEK_END);   // 끝에서 20바이트 앞으로
 | `lec13-binary1.c` | 이진 파일 쓰기 `fwrite` |
 | `lec13-binary2.c` | 이진 파일 읽기 `fread` |
 | `lec13-imagedisp.c` | Lab : 이미지 파일 표시 (Windows) |
+| `lec13-imagedisp_window.c` | (참고) 별도의 256×256 창을 만들어 이미지 표시 (Win32 API, 교재 범위 밖) |
 | `lec13-fseek1.c` | `fseek` + `ftell` 로 파일 크기 |
 | `lec13-fseek2.c` | `fseek` 로 파일 중간 수정 |
 | `lec13-file_encrypt.c` | Mini Project : XOR 파일 암호화 |
