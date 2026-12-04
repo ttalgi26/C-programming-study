@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>프로그래밍 기초 기말 대비 모의고사</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --ink:#1b1f24; --muted:#5b6470; --line:#d5dae0; --accent:#1f5fae; --accent-bg:#eef4fc; --warn:#b3261e; --warn-bg:#fdf0ef; --code-bg:#f5f6f8; }
+  body { font-family: 'NanumGothic', sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.55; margin: 0; background:#fff; }
+  h1 { font-size: 21pt; margin: 0 0 4mm; color: var(--accent); }
+  h2 { font-size: 14pt; margin: 7mm 0 3mm; padding: 1.5mm 3mm; background: var(--accent); color:#fff; border-radius: 2px; break-after: avoid; }
+  h3 { font-size: 11.2pt; margin: 4.5mm 0 1.5mm; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 1mm; break-after: avoid; }
+  p { margin: 1mm 0; }
+  ul { margin: 1mm 0 1mm 0; padding-left: 5mm; }
+  li { margin: 0.4mm 0; }
+  code, pre { font-family: 'NanumGothicCoding', monospace; }
+  code { background: var(--code-bg); padding: 0 1mm; border-radius: 2px; font-size: 9.4pt; }
+  pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 3px; padding: 2mm 3mm; font-size: 9pt; line-height: 1.4; margin: 1.5mm 0; white-space: pre-wrap; break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 1.5mm 0; font-size: 9.4pt; break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 1mm 2mm; text-align: left; vertical-align: top; }
+  th { background: #f0f2f5; font-weight: bold; }
+  .cover { border: 2px solid var(--accent); border-radius: 4px; padding: 6mm; margin-bottom: 5mm; }
+  .cover .sub { color: var(--muted); }
+  .hot { background: var(--warn-bg); border-left: 4px solid var(--warn); padding: 2mm 3mm; margin: 2mm 0; break-inside: avoid; }
+  .hot b.tag { color: var(--warn); }
+  .tip { background: var(--accent-bg); border-left: 4px solid var(--accent); padding: 2mm 3mm; margin: 2mm 0; break-inside: avoid; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .q { margin: 3mm 0 3.5mm; break-inside: avoid; }
+  .q .num { font-weight: bold; color: var(--accent); }
+  .q .pts { color: var(--muted); font-size: 9pt; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5mm 6mm; margin: 1mm 0 0 4mm; }
+  .answer-space { border-bottom: 1px dashed #aab2bd; height: 7mm; }
+  .box-space { border: 1px dashed #aab2bd; border-radius: 3px; height: 38mm; margin-top: 1.5mm; }
+  .box-space.tall { height: 55mm; }
+  .page-break { break-before: page; }
+  *, *::before, *::after { box-sizing: border-box; }
+  .ans { margin: 2.5mm 0 3mm; break-inside: avoid; }
+  .ans .num { font-weight: bold; color: var(--warn); }
+  .muted { color: var(--muted); }
+  .small { font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>프로그래밍 기초 기말 대비 모의고사</h1>
+  <p class="sub">누구나 즐기는 C언어 콘서트 (개정 3판) · 클로즈드북 지필고사 대비</p>
+  <table>
+    <tr><th style="width:28%">구성</th><td>Part 1 핵심 개념 정리 → Part 2 문제 (사지선다 7 · 단답형 7 · 서술형 7) → Part 3 정답과 해설</td></tr>
+    <tr><th>범위</th><td>교수님 요약 슬라이드 범위 (2장 ~ 14장). 함수 이후(포인터, 문자열, 구조체, 파일, 동적 메모리, 전처리)를 더 많이 다룸</td></tr>
+    <tr><th>기말 출제라고 한 것</th><td><b>간접 참조 연산자와 증감 연산자</b> (<code>*p++</code> 등), <b>행맨 게임</b> → 문제에 반드시 포함</td></tr>
+    <tr><th>풀이 방법</th><td>Part 2 를 먼저 손으로 풀고 Part 3 으로 채점. 실행 결과를 묻는 문제의 정답은 모두 실제로 컴파일·실행해서 확인한 값</td></tr>
+  </table>
+</div>
+
+<h2>Part 1. 핵심 개념 정리 (외워야 할 것)</h2>
+
+<h3>1. 기초 · 자료형 · 연산자 (2~4장)</h3>
+<div class="two">
+<div>
+<table>
+  <tr><th>형식 지정자</th><th>자료형</th></tr>
+  <tr><td><code>%d</code></td><td>int</td></tr>
+  <tr><td><code>%f</code></td><td>float (printf 는 double 도)</td></tr>
+  <tr><td><code>%lf</code></td><td>double (<b>scanf 는 반드시</b>)</td></tr>
+  <tr><td><code>%c</code> / <code>%s</code></td><td>문자 / 문자열</td></tr>
+  <tr><td><code>%lld</code></td><td>long long</td></tr>
+  <tr><td><code>%x</code> / <code>%o</code> / <code>%e</code></td><td>16진 / 8진 / 지수</td></tr>
+</table>
+</div>
+<div>
+<table>
+  <tr><th>자료형 (VS)</th><th>크기</th></tr>
+  <tr><td>char</td><td>1 (−128~127)</td></tr>
+  <tr><td>short</td><td>2 (−32768~32767)</td></tr>
+  <tr><td>int, long, float</td><td>4</td></tr>
+  <tr><td>long long, double</td><td>8</td></tr>
+  <tr><td>포인터 (x64)</td><td>8</td></tr>
+</table>
+</div>
+</div>
+<ul>
+  <li><b>정수 / 정수 = 정수</b> (소수점 버림) : <code>7/2 = 3</code>, <code>7%2 = 1</code>, <code>5/9 = 0</code> → <code>5.0/9.0</code> 처럼 실수로</li>
+  <li><b>전위 / 후위</b> : <code>y = ++x;</code> 먼저 증가 후 사용, <code>y = x++;</code> 먼저 사용 후 증가</li>
+  <li><b>형변환</b> : <code>(double)5 / 4 = 1.25</code>, <code>(double)(5 / 4) = 1.0</code>, <code>int i = 3.9;</code> → 3</li>
+  <li><b>관계 연산 결과</b>는 1(참) / 0(거짓). <code>(x = y)</code> 대입 ≠ <code>(x == y)</code> 비교</li>
+  <li><b>우선순위</b> : 괄호 &gt; 단항 &gt; 산술 &gt; 관계 &gt; 논리 &gt; 대입 &gt; 콤마. <b>후위 <code>++</code> 는 <code>*</code> 보다 높음</b>. 단항·대입·삼항은 오른쪽→왼쪽 결합</li>
+  <li><b>오버플로우</b> : short 32767 + 1 → −32768. 큰 수는 long long</li>
+  <li><b>아스키</b> : <code>'A'</code>=65, <code>'a'</code>=97, <code>'0'</code>=48, <code>'\0'</code>=0. <code>1</code>(정수) ≠ <code>'1'</code>(49)</li>
+  <li><b>비트</b> : <code>&amp;</code> AND, <code>|</code> OR, <code>^</code> XOR, <code>~</code> NOT, <code>&lt;&lt;</code> ×2, <code>&gt;&gt;</code> ÷2</li>
+</ul>
+
+<h3>2. 조건문 · 반복문 · 배열 (5~7장)</h3>
+<ul>
+  <li><b>if 다음 세미콜론 주의</b> : <code>if (x &gt; 0);</code> → 빈 문장이 if 의 몸체. 두 줄 이상이면 반드시 <code>{ }</code></li>
+  <li><b>단축 연산</b> : <code>&amp;&amp;</code> 앞이 거짓 / <code>||</code> 앞이 참이면 뒤는 계산 안 함</li>
+  <li><b>switch</b> : <code>break</code> 가 없으면 아래 case 까지 계속 실행 (fall through). case 에는 정수 상수만</li>
+  <li><b>while</b> (조건 먼저, 0번 가능) / <b>do-while</b> (끝에서 검사, <b>최소 1번</b>, <code>while(...);</code> 세미콜론) / <b>for</b> (횟수 제어)</li>
+  <li><b>break</b> : 반복문 탈출 (가장 안쪽 하나) / <b>continue</b> : 이번 반복만 건너뛰고 다음 반복</li>
+  <li><b>배열</b> : 인덱스 0 ~ 크기−1. <code>int a[5] = {1, 2};</code> → 나머지 0. <code>int a[] = {1,2,3};</code> → 크기 3. 범위 밖 접근은 컴파일러가 검사 안 함</li>
+  <li><b>2차원 배열</b> <code>int s[3][5]</code> : 3행 5열, 중첩 for (바깥 = 행, 안쪽 = 열)</li>
+  <li><b>버블 정렬</b> : 인접한 두 원소 비교 후 교환 (<code>tmp</code>). 한 번 돌 때마다 가장 큰 값이 맨 뒤로</li>
+</ul>
+
+<h3>3. 함수 (8장)</h3>
+<table>
+  <tr><th style="width:22%">용어</th><th>뜻</th></tr>
+  <tr><td>매개변수 / 인수</td><td>매개변수 = 함수 정의 쪽 변수 (형식 인수) / 인수 = 호출할 때 넘기는 값 (실인수)</td></tr>
+  <tr><td>반환값</td><td><b>하나만</b> 가능 (인수는 여러 개 가능). <code>void</code> 는 반환값 없음</td></tr>
+  <tr><td>함수 원형</td><td>main 아래에 정의한 함수를 미리 알림 <code>int add(int, int);</code> (끝에 <code>;</code>)</td></tr>
+  <tr><td>지역 변수</td><td>함수 안에서만 사용, 초기화 안 하면 <b>쓰레기 값</b></td></tr>
+  <tr><td>전역 변수</td><td>모든 함수에서 사용, 초기화 안 하면 <b>0</b>, 같은 이름이면 지역 변수가 가림</td></tr>
+  <tr><td>static 지역 변수</td><td>사용 범위는 함수 안, <b>값은 계속 유지</b>, 초기화는 한 번만</td></tr>
+  <tr><td>순환(재귀)</td><td>자기 자신을 호출. <b>멈추는 조건</b> 필수. <code>n * f(n-1)</code></td></tr>
+  <tr><td>난수</td><td><code>rand() % n</code> → 0 ~ n−1, <code>1 + rand() % 45</code> → 1 ~ 45, <code>srand(time(NULL))</code> 시드</td></tr>
+</table>
+
+<h3>4. 포인터 (9장)</h3>
+<ul>
+  <li><b>포인터</b> = 주소를 저장하는 변수. <code>int *p = &amp;x;</code> → <code>&amp;</code> 주소 연산자, <code>*</code> 간접 참조 (가리키는 값)</li>
+  <li><b>포인터 + 1</b> = 가리키는 자료형 크기만큼 증가 (char* +1, int* +4, double* +8)</li>
+  <li><b>값에 의한 호출</b> : 값 복사 → 원본 안 바뀜 / <b>참조에 의한 호출</b> : 주소 전달 → <code>*ptr</code> 로 원본 변경 (<code>swap(&amp;a, &amp;b)</code>)</li>
+  <li><b>배열 이름 = 첫 요소 주소</b> : <code>a == &amp;a[0]</code>, <code>a[i] == *(a + i)</code>, 포인터는 <code>p++</code> 가능 / 배열 이름은 <code>a++</code> 불가</li>
+  <li><b>주의</b> : 초기화 안 된 포인터 사용 금지, 아무것도 안 가리키면 <code>NULL</code>, 포인터 타입과 변수 타입 일치</li>
+</ul>
+<div class="hot"><b class="tag">🔥 기말 출제</b> — 간접 참조 연산자와 증감 연산자 (<code>a = {10, 20}</code>, <code>p = &amp;a[0]</code> 에서 각각 시작)
+<table>
+  <tr><th>수식</th><th>v</th><th>p 가 가리키는 곳</th><th>a[0]</th><th>바뀌는 것 / 순서</th></tr>
+  <tr><td><code>v = *p++</code></td><td>10</td><td>a[1]</td><td>10</td><td>포인터 / 사용 → 증가</td></tr>
+  <tr><td><code>v = (*p)++</code></td><td>10</td><td>a[0]</td><td>11</td><td>값 / 사용 → 증가</td></tr>
+  <tr><td><code>v = *++p</code></td><td>20</td><td>a[1]</td><td>10</td><td>포인터 / 증가 → 사용</td></tr>
+  <tr><td><code>v = ++*p</code></td><td>11</td><td>a[0]</td><td>11</td><td>값 / 증가 → 사용</td></tr>
+</table>
+<b>구분법</b> : <code>++</code> 가 <b>p 에 붙으면 포인터 이동</b>, <b><code>*p</code> 에 붙으면 값 증가</b>. <code>*p++</code> 는 <code>*(p++)</code> (후위 <code>++</code> 우선순위가 더 높음)
+</div>
+
+<h3>5. 문자열 (10장)</h3>
+<ul>
+  <li>문자열은 <b>char 배열 + <code>'\0'</code></b>. 배열 크기 = 글자 수 + 1. <code>strlen("Hello")</code> = 5, <code>sizeof</code> = 6</li>
+  <li><code>scanf("%s", s)</code> : <b>&amp; 없음</b>, 공백에서 끊김 / <code>gets_s(s, 크기)</code> : 한 줄</li>
+  <li><code>getchar()</code> 버퍼 사용(엔터 필요) / <code>_getch()</code> 버퍼 없음, 화면에 안 보임 / <code>_getche()</code> 화면에 보임</li>
+  <li><code>&lt;string.h&gt;</code> : <code>strlen</code> 길이, <code>strcpy(dst, src)</code> 복사, <code>strcat(dst, src)</code> 연결, <code>strcmp(s1, s2)</code> 비교 (<b>같으면 0</b>, 앞이면 음수, 뒤면 양수)</li>
+  <li><b>문자열은 <code>==</code> 로 비교 불가 (주소 비교) → strcmp</b>, <b>배열에 <code>=</code> 로 대입 불가 → strcpy</b></li>
+  <li><code>char s[] = "Hi";</code> 글자 변경 O, 다른 문자열 대입 X / <code>char *p = "Hi";</code> 글자 변경 X (읽기 전용), 다른 문자열 대입 O</li>
+  <li><code>char s[3][6] = {"init","open","close"};</code> 문자열의 배열, <code>s[i]</code> 가 i 번째 문자열</li>
+</ul>
+<div class="hot"><b class="tag">🔥 기말 출제</b> — 행맨 : <code>solution</code>(정답) / <code>answer</code>(현재 상태, 공백 위치 같게) → <code>ch = _getch();</code> → <code>for (i = 0; solution[i] != '\0'; i++) if (solution[i] == ch) answer[i] = ch;</code> (<b>break 없음</b> → 같은 글자 전부 공개) → <code>if (strcmp(solution, answer) == 0) break;</code></div>
+
+<h3>6. 구조체 · 공용체 · 열거형 · typedef (11장)</h3>
+<ul>
+  <li><code>struct student { int number; char name[10]; double grade; };</code> → <b>끝에 <code>;</code></b>, 구조체 선언은 <b>변수 선언이 아님</b></li>
+  <li>멤버 참조 <code>s.number</code>, 포인터는 <code>p-&gt;number</code> == <code>(*p).number</code> (<code>*p.number</code> 는 오류)</li>
+  <li>구조체 <b>대입 가능</b> <code>p2 = p1;</code> / <b>비교 불가</b> <code>p1 == p2</code> (멤버끼리 비교)</li>
+  <li>구조체를 함수 인수로 넘기면 <b>값에 의한 호출</b> (전체 복사)</li>
+  <li><b>공용체</b> : 멤버들이 같은 메모리 공유, 크기 = <b>가장 큰 멤버</b></li>
+  <li><b>열거형</b> : <code>enum days {MON, TUE, ...};</code> → 0 부터 1씩. <code>enum levels {low = 1, medium, high};</code> → 1, 2, 3</li>
+  <li><b>typedef</b> : <code>typedef 기존 새이름;</code> (컴파일러가 처리) vs <code>#define</code> (전처리기, 텍스트 치환)</li>
+</ul>
+
+<h3>7. 파일 입출력 (12장)</h3>
+<table>
+  <tr><th>모드</th><th>뜻</th><th>함수</th><th>뜻</th></tr>
+  <tr><td><code>"r"</code></td><td>읽기 (없으면 NULL)</td><td><code>fputc(c, fp)</code> / <code>fgetc(fp)</code></td><td>문자 쓰기 / 읽기 (끝 = <b>EOF</b>)</td></tr>
+  <tr><td><code>"w"</code></td><td>쓰기, <b>있으면 내용 지워짐</b></td><td><code>fputs(s, fp)</code> / <code>fgets(s, n, fp)</code></td><td>줄 쓰기 / 읽기 (끝 = NULL)</td></tr>
+  <tr><td><code>"a"</code></td><td>추가 (끝에 덧붙임)</td><td><code>fprintf</code> / <code>fscanf</code></td><td>형식화된 출력 / 입력</td></tr>
+  <tr><td><code>"rb" "wb" "ab"</code></td><td>이진 모드</td><td><code>fwrite(buf, size, count, fp)</code> / <code>fread</code></td><td>이진 쓰기 / 읽기</td></tr>
+</table>
+<ul>
+  <li>순서 : <b>열기(fopen) → 읽기/쓰기 → 닫기(fclose)</b>, <code>fopen</code> 실패 시 <code>NULL</code> 검사</li>
+  <li><b>stdin</b> 키보드, <b>stdout</b> 화면, <b>stderr</b> 화면(오류). <code>int c;</code> 로 받아야 EOF(−1) 구별</li>
+  <li>텍스트 파일 = 아스키로 저장(사람이 읽음) / 이진 파일 = 메모리 표현 그대로</li>
+  <li><code>fseek(fp, offset, origin)</code> : <code>SEEK_SET</code>(0, 처음) <code>SEEK_CUR</code>(1, 현재) <code>SEEK_END</code>(2, 끝). 파일 크기 = <code>fseek(fp, 0, SEEK_END); ftell(fp);</code></li>
+</ul>
+
+<h3>8. 동적 메모리 (13장)</h3>
+<ul>
+  <li>정적 할당 : 실행 전에 크기 결정 (낭비/부족) / 동적 할당 : <b>실행 중 필요한 만큼</b>, 다 쓰면 <b>반납</b></li>
+  <li><code>p = (int *)malloc(n * sizeof(int));</code> → 바이트 단위라 <code>sizeof</code> 곱하기, <code>void *</code> 라서 형변환, 실패 시 <b>NULL</b></li>
+  <li><code>free(p);</code> 반납 (안 하면 메모리 누수). 할당 후 <code>p[i]</code> 처럼 배열로 사용</li>
+  <li>구조체 : <code>(struct Book *)malloc(2 * sizeof(struct Book))</code>, <code>p[1].number == (p+1)-&gt;number</code></li>
+  <li>연결 리스트 노드 : <code>struct NODE { int data; struct NODE *link; };</code> 마지막 노드의 link 는 NULL</li>
+</ul>
+
+<h3>9. 전처리와 분할 컴파일 (14장)</h3>
+<ul>
+  <li>전처리기 : <b>컴파일 전에</b> <code>#</code> 지시어 처리. <code>#define</code> 매크로, <code>#include</code> 파일 포함, <code>#undef</code>, <code>#if/#elif/#else/#endif</code>, <code>#ifdef</code>, <code>#ifndef</code></li>
+  <li><b>함수 매크로</b> : 단순 텍스트 치환 → <b>매개변수와 전체를 괄호로</b> <code>#define SQUARE(x) ((x) * (x))</code>. <code>SQUARE(++x)</code> 는 논리 오류</li>
+  <li>매크로 장점 : 함수 호출이 없어 빠름 / 단점 : 코드 길이가 길어짐</li>
+  <li><b>헤더 중복 방지</b> : <code>#ifndef POWER_H</code> / <code>#define POWER_H</code> / ... / <code>#endif</code></li>
+  <li><code>#include "power.h"</code> 내가 만든 헤더 / <code>#include &lt;stdio.h&gt;</code> 시스템 헤더</li>
+  <li>다중 소스 : 각 .c 컴파일 → .obj → <b>링크</b> → .exe. 다른 파일의 전역 변수는 <code>extern double gx;</code></li>
+  <li><code>int main(int argc, char *argv[])</code> : <code>C&gt; test a b c</code> → argc = 4, argv[0] = "test"</li>
+</ul>
+
+<!-- ================= Part 2 ================= -->
+<div class="page-break"></div>
+<h2>Part 2-1. 사지선다형 (7문제)</h2>
+
+<div class="q"><span class="num">1.</span> 다음 코드의 실행 결과는?
+<pre>int x = 7, y = 2;
+printf("%d %d", x / y, x % y);</pre>
+<div class="opts"><span>① 3.5 1</span><span>② 3 1</span><span>③ 3 2</span><span>④ 4 1</span></div></div>
+
+<div class="q"><span class="num">2.</span> 🔥 <code>int a[2] = {10, 20}; int *p = a; int v;</code> 에서 <code>v = (*p)++;</code> 를 실행한 직후의 상태로 옳은 것은?
+<div class="opts"><span>① v = 10, p 는 a[1] 을 가리킴</span><span>② v = 10, a[0] = 11, p 는 a[0] 을 가리킴</span><span>③ v = 11, a[0] = 11</span><span>④ v = 20, p 는 a[1] 을 가리킴</span></div></div>
+
+<div class="q"><span class="num">3.</span> <code>fruit</code> 가 2 일 때 다음 코드의 출력은?
+<pre>switch (fruit) {
+    case 1: printf("apple"); break;
+    case 2: printf("pear");
+    case 3: printf("banana"); break;
+    default: printf("fruit");
+}</pre>
+<div class="opts"><span>① pear</span><span>② pearbanana</span><span>③ pearbananafruit</span><span>④ banana</span></div></div>
+
+<div class="q"><span class="num">4.</span> <code>strcmp("apple", "banana")</code> 의 반환값으로 옳은 것은?
+<div class="opts"><span>① 0</span><span>② 음수</span><span>③ 양수</span><span>④ 컴파일 오류</span></div></div>
+
+<div class="q"><span class="num">5.</span> <code>enum levels { low = 1, medium, high };</code> 일 때 <code>high</code> 의 값은?
+<div class="opts"><span>① 0</span><span>② 2</span><span>③ 3</span><span>④ 30</span></div></div>
+
+<div class="q"><span class="num">6.</span> 이미 존재하는 파일을 열 때 <b>기존 내용이 모두 지워지는</b> 파일 모드는?
+<div class="opts"><span>① "r"</span><span>② "w"</span><span>③ "a"</span><span>④ "rb"</span></div></div>
+
+<div class="q"><span class="num">7.</span> 다음 매크로에서 <code>SQUARE(2 + 3)</code> 의 값은?
+<pre>#define SQUARE(x) x * x</pre>
+<div class="opts"><span>① 25</span><span>② 11</span><span>③ 10</span><span>④ 13</span></div></div>
+
+<h2>Part 2-2. 단답형 (7문제)</h2>
+
+<div class="q"><span class="num">1.</span> <code>char s[] = "Hello";</code> 일 때 <code>strlen(s)</code> 와 <code>sizeof(s)</code> 의 값을 차례로 쓰시오.
+<div class="answer-space"></div></div>
+
+<div class="q"><span class="num">2.</span> 다음 프로그램에서 <code>sub()</code> 를 3번 호출했을 때 <b>마지막 줄</b> 출력은?
+<pre>void sub(void) {
+    int a = 0;
+    static int s = 0;
+    a++; s++;
+    printf("a=%d s=%d\n", a, s);
+}</pre>
+<div class="answer-space"></div></div>
+
+<div class="q"><span class="num">3.</span> 다음 코드 실행 후 <code>sum</code> 의 값은?
+<pre>int i, sum = 0;
+for (i = 0; i &lt; 10; i++) {
+    if (i % 3 == 0) continue;
+    sum += i;
+}</pre>
+<div class="answer-space"></div></div>
+
+<div class="q"><span class="num">4.</span> 다음 수식의 값은?
+<pre>struct point { int x, y; };
+struct point p = { 3, 4 }, *q = &amp;p;
+q-&gt;x + (*q).y</pre>
+<div class="answer-space"></div></div>
+
+<div class="q"><span class="num">5.</span> 다음 함수에서 <code>f(5)</code> 의 값은?
+<pre>int f(int n) {
+    if (n &lt;= 1) return 1;
+    return n * f(n - 1);
+}</pre>
+<div class="answer-space"></div></div>
+
+<div class="q"><span class="num">6.</span> 명령 프롬프트에서 <code>C&gt; test a b c</code> 로 실행했을 때 <code>main(int argc, char *argv[])</code> 의 <code>argc</code> 값과 <code>argv[0]</code> 의 내용을 쓰시오.
+<div class="answer-space"></div></div>
+
+<div class="q"><span class="num">7.</span> 다음 공용체의 크기 <code>sizeof(union U)</code> 는? (비주얼 스튜디오 기준)
+<pre>union U { int i; char c; double d; };</pre>
+<div class="answer-space"></div></div>
+
+<div class="page-break"></div>
+<h2>Part 2-3. 서술형 (7문제)</h2>
+
+<div class="q"><span class="num">1.</span> 🔥 다음은 행맨 게임의 핵심 부분이다.
+<pre>char solution[100] = "meet at midnight";
+char answer[100]   = "____ __ ________";
+...
+ch = _getch();
+for (i = 0; solution[i] != ①______; i++) {
+    if (solution[i] == ch)
+        ②______ = ch;
+}
+if (③______(solution, answer) == 0) break;</pre>
+(1) ①②③ 빈칸을 채우시오. (2) ③ 대신 <code>if (solution == answer)</code> 라고 쓰면 어떤 문제가 생기는지 쓰시오. (3) for 문 안 if 에 <code>break;</code> 를 넣으면 <code>e</code> 를 입력했을 때 answer 가 어떻게 되는지 쓰시오.
+<div class="box-space"></div></div>
+
+<div class="q"><span class="num">2.</span> 다음 <code>swap</code> 함수를 호출해도 a, b 의 값이 바뀌지 않는 이유를 쓰고, 값이 바뀌도록 함수와 호출문을 고쳐 쓰시오.
+<pre>void swap(int x, int y) { int tmp = x; x = y; y = tmp; }
+int main(void) { int a = 100, b = 200; swap(a, b); ... }</pre>
+<div class="box-space"></div></div>
+
+<div class="q"><span class="num">3.</span> 🔥 다음 코드를 <b>순서대로</b> 실행한 뒤 x, y, z, w 의 값과 배열 a 의 최종 값을 쓰고, 각 수식에서 무엇이 증가하는지 설명하시오.
+<pre>int a[] = { 1, 5, 9 };
+int *p = a;
+int x = *p++;
+int y = (*p)++;
+int z = *++p;
+int w = ++*p;</pre>
+<div class="box-space"></div></div>
+
+<div class="q"><span class="num">4.</span> 다음 코드에서 <b>오류가 나거나 실행 중 문제가 되는 줄</b>을 모두 고르고 이유를 쓰시오.
+<pre>char s[] = "HelloWorld";
+char *p = "HelloWorld";
+s[0] = 'h';          // (가)
+p[0] = 'h';          // (나)
+p = "Goodbye";       // (다)
+s = "Goodbye";       // (라)</pre>
+<div class="box-space"></div></div>
+
+<div class="q"><span class="num">5.</span> 사용자에게 정수의 개수 n 을 입력받아 <b>동적으로</b> int 배열을 만들고, n 개의 정수를 입력받아 합계를 출력한 뒤 메모리를 반납하는 프로그램을 작성하시오. 그리고 <code>malloc</code> 다음에 NULL 을 검사하는 이유와 <code>free</code> 를 해야 하는 이유를 쓰시오.
+<div class="box-space tall"></div></div>
+
+<div class="q"><span class="num">6.</span> <code>'a'</code> 부터 <code>'z'</code> 까지를 <code>fputc</code> 로 alphabet.txt 에 쓰고, 다시 열어서 <code>fgetc</code> 로 한 글자씩 읽어 화면에 출력하는 프로그램을 작성하시오. 그리고 읽은 문자를 저장하는 변수를 <code>char</code> 가 아니라 <code>int</code> 로 선언하는 이유를 쓰시오.
+<div class="box-space tall"></div></div>
+
+<div class="q"><span class="num">7.</span> (1) <code>#define SQUARE(x) x * x</code> 가 잘못된 이유를 예를 들어 설명하고 올바르게 고치시오. (2) <code>SQUARE(++x)</code> 처럼 쓰면 안 되는 이유를 쓰시오. (3) 헤더 파일 power.h 가 중복 포함되지 않도록 하는 전처리 코드를 쓰시오.
+<div class="box-space"></div></div>
+
+<!-- ================= Part 3 ================= -->
+<div class="page-break"></div>
+<h2>Part 3. 정답과 해설</h2>
+<p class="muted small">실행 결과를 묻는 문제의 정답은 모두 실제로 컴파일·실행해서 확인했음.</p>
+
+<h3>사지선다형</h3>
+<table>
+  <tr><th style="width:8%">번호</th><th style="width:10%">정답</th><th>해설</th></tr>
+  <tr><td>1</td><td>②</td><td>정수끼리 나누면 소수점 버림 → <code>7/2 = 3</code>, 나머지 <code>7%2 = 1</code></td></tr>
+  <tr><td>2</td><td>②</td><td><code>(*p)++</code> : 가리키는 값을 v 에 대입(10)한 후 <b>값</b>을 증가 → a[0] = 11, p 는 그대로 a[0]. ①은 <code>*p++</code>, ④는 <code>*++p</code>, ③은 <code>++*p</code></td></tr>
+  <tr><td>3</td><td>②</td><td>case 2 에 break 가 없어서 case 3 까지 실행 후 break → <code>pearbanana</code></td></tr>
+  <tr><td>4</td><td>②</td><td>사전 순서로 "apple" 이 "banana" 보다 앞 → 음수 (값 자체는 컴파일러마다 다를 수 있어서 부호로 판단)</td></tr>
+  <tr><td>5</td><td>③</td><td>low = 1 로 지정하면 다음부터 +1 → medium = 2, high = 3</td></tr>
+  <tr><td>6</td><td>②</td><td>"w" 는 없으면 생성, 있으면 기존 내용 삭제. "a" 는 끝에 추가, "r" 은 읽기</td></tr>
+  <tr><td>7</td><td>②</td><td>단순 치환 → <code>2 + 3 * 2 + 3</code> = 2 + 6 + 3 = <b>11</b>. <code>((x) * (x))</code> 로 정의하면 25</td></tr>
+</table>
+
+<h3>단답형</h3>
+<table>
+  <tr><th style="width:8%">번호</th><th style="width:22%">정답</th><th>해설</th></tr>
+  <tr><td>1</td><td>5, 6</td><td>strlen 은 <code>'\0'</code> 앞까지 글자 수, sizeof 는 <code>'\0'</code> 포함 배열 크기</td></tr>
+  <tr><td>2</td><td><code>a=1 s=3</code></td><td>a 는 호출마다 0 으로 새로 시작 → 항상 1, static s 는 값 유지 → 1, 2, 3</td></tr>
+  <tr><td>3</td><td>27</td><td>0, 3, 6, 9 는 continue 로 건너뜀 → 1+2+4+5+7+8 = 27</td></tr>
+  <tr><td>4</td><td>7</td><td><code>q-&gt;x</code> = 3, <code>(*q).y</code> = 4 → 3 + 4</td></tr>
+  <tr><td>5</td><td>120</td><td>5 × 4 × 3 × 2 × f(1) = 5 × 4 × 3 × 2 × 1</td></tr>
+  <tr><td>6</td><td>argc = 4, argv[0] = "test"</td><td>프로그램 이름도 인수에 포함 → test, a, b, c 로 4개</td></tr>
+  <tr><td>7</td><td>8</td><td>공용체 크기 = 가장 큰 멤버(double 8바이트)</td></tr>
+</table>
+
+<h3>서술형 (모범 답안)</h3>
+
+<div class="ans"><span class="num">1.</span>
+(1) ① <code>'\0'</code> (또는 <code>0</code>) ② <code>answer[i]</code> ③ <code>strcmp</code><br>
+(2) 배열 이름은 <b>주소</b>이므로 두 배열의 시작 주소를 비교한다. solution 과 answer 는 서로 다른 배열이라 항상 거짓 → 다 맞혀도 반복이 끝나지 않는다. 문자열 내용 비교는 <code>strcmp(...) == 0</code> 을 써야 한다.<br>
+(3) 처음 일치한 자리만 공개된다 → <code>"_e__ __ ________"</code> (두 번째 e 는 공개되지 않음). break 가 없어야 같은 글자가 있는 <b>모든 자리</b>가 공개된다.</div>
+
+<div class="ans"><span class="num">2.</span>
+이유 : C 의 기본은 <b>값에 의한 호출</b>이라 x, y 는 a, b 의 <b>복사본</b>이다. 복사본끼리만 바뀌고 원본 a, b 는 그대로다.<br>
+수정 : 주소를 넘기고 포인터로 원본을 바꾼다 (참조에 의한 호출).
+<pre>void swap(int *px, int *py) { int tmp = *px; *px = *py; *py = tmp; }
+swap(&amp;a, &amp;b);     // 호출 : 주소 전달 → a = 200, b = 100</pre></div>
+
+<div class="ans"><span class="num">3.</span>
+<b>x = 1, y = 5, z = 9, w = 10, a = {1, 6, 10}</b> (p 는 마지막에 a[2] 를 가리킴)
+<table>
+  <tr><th>수식</th><th>하는 일</th><th>결과</th></tr>
+  <tr><td><code>x = *p++</code></td><td>a[0] 값을 x 에 대입 후 <b>포인터</b> 이동 → p 는 a[1]</td><td>x = 1</td></tr>
+  <tr><td><code>y = (*p)++</code></td><td>a[1] 값을 y 에 대입 후 <b>값</b> 증가 → a[1] = 6</td><td>y = 5</td></tr>
+  <tr><td><code>z = *++p</code></td><td><b>포인터</b>를 a[2] 로 먼저 이동 후 그 값을 대입</td><td>z = 9</td></tr>
+  <tr><td><code>w = ++*p</code></td><td>a[2] <b>값</b>을 먼저 10 으로 증가 후 대입</td><td>w = 10</td></tr>
+</table></div>
+
+<div class="ans"><span class="num">4.</span>
+(나), (라)<br>
+(나) <code>char *p = "..."</code> 는 문자열 상수(읽기 전용 메모리)를 가리키므로 내용을 바꾸면 <b>프로그램이 중지</b>된다.<br>
+(라) 배열 이름은 상수(주소)라서 <code>=</code> 로 문자열을 대입할 수 없다 → <b>컴파일 오류</b>. <code>strcpy(s, "Goodbye");</code> 를 써야 한다.<br>
+(가) 배열은 내용 변경 가능, (다) 포인터는 가리키는 주소만 바꾸므로 가능.</div>
+
+<div class="ans"><span class="num">5.</span>
+<pre>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    int *p, n, i, sum = 0;
+    printf("How many? ");
+    scanf("%d", &amp;n);
+    p = (int *)malloc(n * sizeof(int));      // n 개 동적 할당
+    if (p == NULL) {
+        printf("Memory allocation error\n");
+        exit(1);
+    }
+    for (i = 0; i &lt; n; i++) {
+        scanf("%d", &amp;p[i]);                   // 배열처럼 사용
+        sum += p[i];
+    }
+    printf("sum = %d\n", sum);
+    free(p);                                 // 반납
+    return 0;
+}</pre>
+NULL 검사 : 메모리가 부족하면 malloc 이 NULL 을 반환하는데, 그대로 사용하면 프로그램이 비정상 종료된다.<br>
+free : 동적 메모리는 자동으로 반납되지 않아서, 다 쓰고 반납하지 않으면 메모리가 계속 차지되는 <b>메모리 누수</b>가 생긴다.</div>
+
+<div class="ans"><span class="num">6.</span>
+<pre>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    FILE *fp;
+    char ch;
+    int c;
+
+    fp = fopen("alphabet.txt", "w");          // 쓰기 모드
+    if (fp == NULL) { fprintf(stderr, "Cannot open file.\n"); exit(1); }
+    for (ch = 'a'; ch &lt;= 'z'; ch++)
+        fputc(ch, fp);
+    fclose(fp);
+
+    fp = fopen("alphabet.txt", "r");          // 읽기 모드
+    if (fp == NULL) { fprintf(stderr, "Cannot open file.\n"); exit(1); }
+    while ((c = fgetc(fp)) != EOF)            // 끝까지 한 글자씩
+        putchar(c);
+    fclose(fp);
+    return 0;
+}</pre>
+int 로 선언하는 이유 : fgetc 는 파일의 끝에서 <b>EOF(−1)</b> 를 반환한다. EOF 를 일반 문자(0~255)와 구별해서 받으려면 char 보다 범위가 넓은 int 가 필요하다.</div>
+
+<div class="ans"><span class="num">7.</span>
+(1) 매크로는 <b>단순 텍스트 치환</b>이라 <code>SQUARE(2 + 3)</code> 이 <code>2 + 3 * 2 + 3</code> = 11 이 된다 (25 가 아님). 매개변수와 전체를 괄호로 감싼다 → <code>#define SQUARE(x) ((x) * (x))</code><br>
+(2) <code>((++x) * (++x))</code> 로 펼쳐져서 x 가 <b>두 번 증가</b>한다. 결과가 의도와 다르고 컴파일러마다 다를 수 있는 <b>논리 오류</b>다.<br>
+(3)
+<pre>#ifndef POWER_H
+#define POWER_H
+double power(int x, int y);     // 헤더 내용
+#endif</pre>
+처음 포함될 때만 POWER_H 를 정의하고 내용을 포함, 두 번째부터는 이미 정의되어 있어서 건너뛴다.</div>
+
+</body>
+</html>

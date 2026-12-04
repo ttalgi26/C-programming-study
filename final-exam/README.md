@@ -14,6 +14,7 @@
 
 | 파일 | 내용 |
 |---|---|
+| `practice-exam.pdf` | 📝 **모의고사** (핵심 개념 정리 + 사지선다 7 · 단답형 7 · 서술형 7 + 정답과 해설), 원본 `practice-exam.html` |
 | `final-pointer_incdec.c` | 🔥 교수님 예시 프로그램 : `*p++` / `(*p)++` / `*++p` / `++*p` 비교표 출력 |
 | `final-file.c` | 🆕 `fopen` / `fclose`, 파일 모드 `"w"` `"a"` `"r"` |
 | `final-malloc.c` | 🆕 `malloc` / `free` |
