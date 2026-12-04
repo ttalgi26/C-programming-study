@@ -152,6 +152,16 @@ fseek(fp, -20L, SEEK_END);   // 끝에서 20바이트 앞으로
 | `lec13-imagedisp.c` | Lab : 이미지 파일 표시 (Windows) |
 | `lec13-imagedisp_window.c` | (참고) 별도의 256×256 창을 만들어 이미지 표시 (Win32 API, 교재 범위 밖) |
 | `lec13-imagedisp_window2.c` | (참고) 위와 같은 창 표시, 수업 자료 docx 버전 (오류 검사 강화, W 버전 API) |
+| `Lena256x256.raw` | 이미지 예제용 그레이스케일 이미지 (256×256, 65536 바이트) |
 | `lec13-fseek1.c` | `fseek` + `ftell` 로 파일 크기 |
 | `lec13-fseek2.c` | `fseek` 로 파일 중간 수정 |
 | `lec13-file_encrypt.c` | Mini Project : XOR 파일 암호화 |
+
+---
+
+## 이미지 파일 `Lena256x256.raw` 사용법
+
+- 예제 코드의 `fopen` 경로를 이 파일 위치로 바꿔서 사용
+  - VS 프로젝트 폴더(`.c` 파일이 있는 폴더)에 복사하면 이름만 써도 됨 : `fopen("Lena256x256.raw", "rb")`
+  - 다른 곳에 두면 전체 경로, `\\` 두 번 : `fopen("C:\\Users\\user\\Downloads\\Lena256x256.raw", "rb")`
+- `.gitattributes` 에 `*.raw binary` 를 넣어 두어서 Windows 에서 내려받아도 파일이 깨지지 않음
