@@ -245,7 +245,7 @@ for (i = 0; i < 10; i++) {
 
 ## 11. 스트림과 파일 처리 🆕
 
-→ `final-file.c`
+→ `final-file.c` · 자세히 : [`lec13` 파일 입출력](../lec13)
 
 - **스트림(stream)** : 입력과 출력을 **바이트들의 흐름**으로 생각하는 것
 - 파일 처리 순서 : **파일 열기 → 읽기/쓰기 → 파일 닫기** (반드시 지킬 것)
@@ -270,7 +270,7 @@ fclose(fp);                    // int fclose(FILE *stream);
 
 ## 12. 동적 메모리 할당 🆕
 
-→ `final-malloc.c`
+→ `final-malloc.c` · 자세히 : [`lec14` 동적 메모리](../lec14)
 
 | 방법 | 특징 |
 |---|---|
@@ -294,7 +294,7 @@ free(p);                   // void free(void *ptr);     : ptr 이 가리키는 �
 
 ## 13. 전처리기와 매크로 🆕
 
-→ `final-macro.c`
+→ `final-macro.c` · 자세히 : [`lec15` 전처리와 분할 컴파일](../lec15)
 
 - **전처리기(preprocessor)** : **컴파일하기 앞서서** 소스 파일을 처리하는 컴파일러의 한 부분, `#` 으로 시작하는 지시자 처리
 
@@ -332,7 +332,7 @@ free(p);                   // void free(void *ptr);     : ptr 이 가리키는 �
 
 ## 14. 다중 소스 파일 🆕
 
-→ `multi_source/` (`main.c`, `power.c`, `power.h`)
+→ `multi_source/` (`main.c`, `power.c`, `power.h`) · 자세히 : [`lec15`](../lec15)
 
 | 단일 소스 파일 | 다중 소스 파일 |
 |---|---|
