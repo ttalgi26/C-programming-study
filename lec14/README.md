@@ -99,4 +99,5 @@ head -> [10 | •] -> [20 | •] -> [30 | NULL]
 | `lec14-dyn_array2.c` | Lab : 동적 배열을 난수로 채우고 최대값 |
 | `lec14-malloc4.c` | 구조체 동적 생성 |
 | `lec14-dyn_struct.c` | Lab : 동적 구조체 배열 (영화 정보) |
+| `lec14-dyn_struct_file.c` | 위 영화 예제 + `movies.txt` 파일 저장 (`fopen` "a" + `fprintf`) |
 | `lec14-linked_list.c` | Mini Project : 연결 리스트 |
